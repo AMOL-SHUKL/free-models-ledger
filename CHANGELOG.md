@@ -2,6 +2,22 @@
 
 Newest first. One entry per run. Format: `snapshot(YYYY-MM-DD): +added -removed changed`.
 
+## 2026-11-30, snapshot(2026-11-30): +1 -2 0 changed
+
+- Console free chat set fell from 11 to 10. `inkling-2-small-free` and `longcat-2.5-free` both returned `ModelDeprecated` and left the CLI and catalog on 2026-11-30.
+- Added `seaglass-alpha-free`: 1M text, 131k output, base ref only. It is the new 1M text route, but it has no published benchmark, no published end date, and no stated data policy.
+- `nemotron-3.5-super-vl-free` takes the 1M image and scan lane from Inkling. `beam-free` takes the 131k-output lane from LongCat.
+- Added the invocation contract in section 3.2: exact `provider/model` and `provider/model#variant` forms, subagent JSON, CLI shape, config shape, and prefix-only failover.
+- Added the delegation policy in section 3.3: free Console first, live promotion only if it fits, fewest expected turns otherwise, one orchestrator per task, record the route.
+- The Console account formerly labelled Ronaldo is now Github. The prefix and auth key stay `opencode-ronaldo`; only the label changed. `sync.mjs` now publishes `OC Github`.
+- `opencode.json` compaction moved from Inkling to `opencode-college/beam-free`. `documents.md` moved from Inkling to `opencode-college/nemotron-3.5-super-vl-free`. The root harness copy was reconciled to the same ref.
+- `MODEL_ROUTING.md` section 1 rewritten for Seaglass, Super VL, Beam, MiMo, and the prefix-only failover rule.
+- Counts: 211 CLI refs, 114 Console refs, 41 free-priced Console refs, 96 gateway refs. Catalog: 445 advertised, 363 rows, 93 usable chat.
+- Expiry: Codex moved to 2026-12-09 for both accounts. Cline expires 2026-11-30 and still returns HTTP 500 on `beam-free`.
+- Hy4 flash is on its final day. The OAuth prefix served a Hy4 subagent for the config work; all three API-key prefixes returned `Free usage limit reached` at 20:44.
+- Phantom and decision refs: Tidepool is listed under `opencode/` only and returns `Model unavailable`. Jev is a decision model, not a chat route.
+- The five setup improvements are recorded in the run notes, not in the ledger tables.
+
 ## 2026-11-18, snapshot(2026-11-18): +0 -2 2 changed
 
 - Console free set fell from 13 to 11. Retired `glm-5.3-flash-free` on 2026-11-18 and `minimax-m3.1-flash-free` on 2026-11-17. Both are paid-only refs now. The Console deprecated table confirms both dates.

@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "ledgerVersion": 2,
+  "runId": "2026-11-30-arch-btw",
+  "runDate": "2026-11-30",
+  "collectedAt": "2026-11-30T15:26:27Z",
+  "catalogPulledAt": "2026-11-30T15:26:27Z",
+  "definitions": {
+    "freeModel": "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
+    "stableKey": "providerID/modelID",
+    "scope": "Models resolvable by OpenCode on the recording device. Big Pickle is excluded by preference.",
+    "evidenceTags": "C host catalog, D models.dev, O OpenCode docs, A auth list, H host probe."
+  },
+  "device": {
+    "hostname": "arch-btw",
+    "os": "Arch Linux ARM64 chroot",
+    "user": "amol",
+    "opencodeVersion": "2.4.3",
+    "opencodeRaw": "opencode v2.4.3",
+    "installPath": "/usr/bin/opencode",
+    "shell": "bash"
+  },
+  "host": {
+    "paths": {
+      "home": "/home/amol",
+      "data": "/home/amol/.local/share/opencode",
+      "cache": "/home/amol/.cache/opencode",
+      "config": "/home/amol/.config/opencode",
+      "state": "/home/amol/.local/state/opencode",
+      "tmp": "/tmp/opencode",
+      "bin": "/home/amol/.cache/opencode/bin",
+      "log": "/home/amol/.local/share/opencode/log",
+      "repos": "/home/amol/.local/share/opencode/repos",
+      "db": "/home/amol/.local/share/opencode/opencode.db"
+    },
+    "configSources": [
+      "/home/amol/.config/opencode/opencode.json",
+      "/home/amol/.config/opencode",
+      "/home/amol/opencode.json"
+    ],
+    "auth": [
+      {
+        "provider": "opencode-college",
+        "credential": "Console API key",
+        "method": "stored",
+        "valuesRecorded": false
+      },
+      {
+        "provider": "opencode-personal",
+        "credential": "Console API key",
+        "method": "stored",
+        "valuesRecorded": false
+      },
+      {
+        "provider": "opencode-ronaldo",
+        "credential": "Console API key (display: Github)",
+        "method": "stored",
+        "valuesRecorded": false
+      }
+    ],
+    "gatewayKey": "from the gateway env file, not auth.json",
+    "localServers": [
+      {
+        "port": 11434,
+        "listening": false
+      },
+      {
+        "port": 1234,
+        "listening": false
+      },
+      {
+        "port": 8000,
+        "listening": false
+      },
+      {
+        "port": 8080,
+        "listening": false
+      }
+    ],
+    "agents": [
+      {
+        "id": "build",
+        "mode": "primary",
+        "hidden": false
+      },
+      {
+        "id": "compaction",
+        "mode": "primary",
+        "hidden": true
+      },
+      {
+        "id": "explore",
+        "mode": "subagent",
+        "hidden": false
+      },
+      {
+        "id": "general",
+        "mode": "subagent",
+        "hidden": false
+      },
+      {
+        "id": "plan",
+        "mode": "primary",
+        "hidden": false
+      },
+      {
+        "id": "summary",
+        "mode": "primary",
+        "hidden": true
+      },
+      {
+        "id": "title",
+        "mode": "primary",
+        "hidden": true
+      }
+    ],
+    "agentsNote": "documents.md and opencode.json updated 2026-11-30. The running background server keeps the old bindings until it reloads.",
+    "defaultModel": {
+      "providerID": "opencode-college",
+      "model": "deepseek-v4.1-flash-free"
+    },
+    "smallModel": {
+      "providerID": "opencode-college",
+      "model": "nemotron-3.5-lightning-free"
+    },
+    "orchestratorAgent": {
+      "id": "orchestrator",
+      "providerID": "opencode-college",
+      "model": "deepseek-v4.1-flash-free",
+      "active": true
+    }
+  },
+  "catalog": {
+    "totalModels": 211,
+    "providerCount": 12,
+    "providers": [
+      {
+        "id": "opencode",
+        "name": "OpenCode OAuth",
+        "models": 89,
+        "freeModels": 10
+      },
+      {
+        "id": "opencode-college",
+        "name": "Console College",
+        "models": 12,
+        "freeModels": 11
+      },
+      {
+        "id": "opencode-personal",
+        "name": "Console Personal",
+        "models": 12,
+        "freeModels": 11
+      },
+      {
+        "id": "opencode-ronaldo",
+        "name": "Console Ronaldo",
+        "models": 12,
+        "freeModels": 11
+      },
+      {
+        "id": "omni-codex",
+        "name": "Gateway Codex",
+        "models": 22
+      },
+      {
+        "id": "omni-openrouter",
+        "name": "Gateway OpenRouter",
+        "models": 78
+      },
+      {
+        "id": "omni-mistral",
+        "name": "Gateway Mistral",
+        "models": 52
+      },
+      {
+        "id": "omni-aihorde",
+        "name": "Gateway AI Horde",
+        "models": 184
+      },
+      {
+        "id": "omni-gemini",
+        "name": "Gateway Gemini",
+        "models": 46
+      },
+      {
+        "id": "omni-groq",
+        "name": "Gateway Groq",
+        "models": 15
+      },
+      {
+        "id": "omni-cline",
+        "name": "Gateway Cline",
+        "models": 15
+      },
+      {
+        "id": "ornith",
+        "name": "Local Ornith",
+        "models": 1
+      }
+    ],
+    "providerMeta": {
+      "opencode": {
+        "name": "OpenCode",
+        "api": "https://opencode.ai/inference/openai/v1",
+        "env": "OPENCODE_API_KEY",
+        "doc": "https://opencode.ai/v2/docs/console/models/"
+      },
+      "opencode-college": {
+        "name": "Console College",
+        "api": "https://opencode.ai/inference/openai/v1",
+        "env": "OPENCODE_API_KEY",
+        "doc": null
+      },
+      "opencode-personal": {
+        "name": "Console Personal",
+        "api": "https://opencode.ai/inference/openai/v1",
+        "env": "OPENCODE_API_KEY",
+        "doc": null
+      },
+      "opencode-ronaldo": {
+        "name": "Console Github",
+        "api": "https://opencode.ai/inference/openai/v1",
+        "env": "OPENCODE_API_KEY",
+        "doc": null
+      },
+      "omniroute": {
+        "name": "OmniRoute local gateway",
+        "api": "http://localhost:20128/v1",
+        "env": null,
+        "doc": null,
+        "measured": false
+      }
+    },
+    "catalogVisibilityNote": "CLI exposes 211 refs. Console: 114 refs, 41 free-priced. Gateway: 96 refs. Tidepool is listed under opencode/ only and returns Model unavailable."
+  },
+  "freeTotals": {
+    "count": 10,
+    "byProvider": {
+      "opencode": 10
+    }
+  },
+  "free": [
+    {
+      "ref": "opencode/beam-free",
+      "provider": "opencode",
+      "modelId": "beam-free",
+      "name": "Beam Free",
+      "status": "active",
+      "releasedDate": "2026-10-05",
+      "lastUpdated": "2026-10-16",
+      "knowledgeCutoff": "2026-06-30",
+      "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
+      "family": "beam-free",
+      "canonicalModelId": "reflection/beam-1.0-501b-a23b",
+      "limits": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "structuredOutput": true,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "retained-30-days",
+      "policyNote": "Not used for training. Data is retained for 30 days for safety reasons.",
+      "regionRestricted": true,
+      "regionBlocklist": [
+        "regional blocklist applies"
+      ],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/big-pickle",
+      "provider": "opencode",
+      "modelId": "big-pickle",
+      "name": "Big Pickle",
+      "status": "active",
+      "releasedDate": "2025-10-17",
+      "lastUpdated": "2025-10-17",
+      "knowledgeCutoff": "2025-01",
+      "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+      "family": "big-pickle",
+      "canonicalModelId": null,
+      "limits": {
+        "context": 200000,
+        "input": 160000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [],
+      "hostVariants": [],
+      "structuredOutput": true,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": false,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "may-use-during-free-period",
+      "policyNote": "During its free period, collected data may be used to improve the model.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/deepseek-v4.1-flash-free",
+      "provider": "opencode",
+      "modelId": "deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash Free",
+      "status": "active",
+      "releasedDate": "2026-10-17",
+      "lastUpdated": "2026-10-17",
+      "knowledgeCutoff": "2025-05",
+      "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+      "family": "deepseek-flash-free",
+      "canonicalModelId": "deepseek/deepseek-v4.1-flash-1017",
+      "limits": {
+        "context": 200000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "low",
+        "high",
+        "max"
+      ],
+      "structuredOutput": true,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": true,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "zero-retention",
+      "policyNote": "Prompts and responses are not used for training. Console states a zero-retention policy for these routes.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/flint-40b-free",
+      "provider": "opencode",
+      "modelId": "flint-40b-free",
+      "name": "Flint 40B Free",
+      "status": "active",
+      "releasedDate": "2026-10-21",
+      "lastUpdated": "2026-10-21",
+      "knowledgeCutoff": "2026-06",
+      "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+      "family": "flint-free",
+      "canonicalModelId": "recursive/flint",
+      "limits": {
+        "context": 262144,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "structuredOutput": true,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "may-use-during-free-period",
+      "policyNote": "During the free period, collected data may be used to improve the model. Data is retained for 30 days.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/hy4-flash-free",
+      "provider": "opencode",
+      "modelId": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "status": "active",
+      "releasedDate": "2026-11-16",
+      "lastUpdated": "2026-11-16",
+      "knowledgeCutoff": null,
+      "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
+      "family": "hy-flash-free",
+      "canonicalModelId": "tencent/hy4-flash",
+      "limits": {
+        "context": 1048576,
+        "input": 983040,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "high"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "none",
+        "high"
+      ],
+      "structuredOutput": null,
+      "interleavedField": null,
+      "attachment": true,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "zero-retention",
+      "policyNote": "OpenCode states ZDR for the Hy4 flash free window.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": "Promotion ends 2026-11-30."
+    },
+    {
+      "ref": "opencode/iceman-free",
+      "provider": "opencode",
+      "modelId": "iceman-free",
+      "name": "Iceman Free",
+      "status": "active",
+      "releasedDate": "2026-11-06",
+      "lastUpdated": "2026-11-06",
+      "knowledgeCutoff": null,
+      "description": "Stealth model, free for a limited time",
+      "family": null,
+      "canonicalModelId": null,
+      "limits": {
+        "context": 262144,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [],
+      "hostVariants": [],
+      "structuredOutput": null,
+      "interleavedField": null,
+      "attachment": false,
+      "openWeights": false,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "may-use-during-free-period",
+      "policyNote": "During its free period, collected data is retained and used to improve the model.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/mimo-v2.6-flash-free",
+      "provider": "opencode",
+      "modelId": "mimo-v2.6-flash-free",
+      "name": "MiMo-V2.6-Flash Free",
+      "status": "active",
+      "releasedDate": "2026-09-22",
+      "lastUpdated": "2026-09-22",
+      "knowledgeCutoff": null,
+      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+      "family": "mimo-flash-free",
+      "canonicalModelId": "xiaomi/mimo-v2.6-flash",
+      "limits": {
+        "context": 200000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [],
+      "hostVariants": [],
+      "structuredOutput": null,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": true,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "may-use-during-free-period",
+      "policyNote": "During its free period, collected data may be used to improve the model.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/nemotron-3.5-lightning-free",
+      "provider": "opencode",
+      "modelId": "nemotron-3.5-lightning-free",
+      "name": "Nemotron 3.5 Lightning Free",
+      "status": "active",
+      "releasedDate": "2026-08-11",
+      "lastUpdated": "2026-08-11",
+      "knowledgeCutoff": "2025-09",
+      "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
+      "family": "nemotron-lightning-free",
+      "canonicalModelId": "nvidia/nemotron-3.5-lightning",
+      "limits": {
+        "context": 262144,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [],
+      "hostVariants": [],
+      "structuredOutput": true,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "nvidia-trial-terms",
+      "policyNote": "NVIDIA free endpoint. Trial use only. Do not submit personal or confidential data. Use is logged for security and product improvement and is not linked to identity.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/nemotron-3.5-super-vl-free",
+      "provider": "opencode",
+      "modelId": "nemotron-3.5-super-vl-free",
+      "name": "Nemotron 3.5 Super VL Free",
+      "status": "active",
+      "releasedDate": "2026-10-15",
+      "lastUpdated": "2026-10-15",
+      "knowledgeCutoff": null,
+      "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
+      "family": "nemotron-super-free",
+      "canonicalModelId": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "limits": {
+        "context": 1048576,
+        "input": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "structuredOutput": null,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": true,
+      "temperature": true,
+      "openWeights": true,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "nvidia-trial-terms",
+      "policyNote": "NVIDIA free endpoint. Trial use only. Do not submit personal or confidential data. Use is logged for security and product improvement and is not linked to identity.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": null
+    },
+    {
+      "ref": "opencode/seaglass-alpha-free",
+      "provider": "opencode",
+      "modelId": "seaglass-alpha-free",
+      "name": "Seaglass Alpha Free",
+      "status": "active",
+      "releasedDate": "2026-11-26",
+      "lastUpdated": "2026-11-26",
+      "knowledgeCutoff": null,
+      "description": "Stealth reasoning model, free for a limited time",
+      "family": null,
+      "canonicalModelId": null,
+      "limits": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "structuredOutput": null,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": false,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "not-stated",
+      "policyNote": "Catalog does not state training use or retention. Do not assume zero retention.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": "New stealth promotion. Rejects reasoningEffort at the API despite listed tiers."
+    }
+  ],
+  "drift": {
+    "added": [
+      "opencode/seaglass-alpha-free"
+    ],
+    "removed": [
+      "opencode/inkling-2-small-free",
+      "opencode/longcat-2.5-free"
+    ],
+    "changed": [],
+    "notes": [
+      "Two 1M-class models retired on the same day: Inkling 2 Small Free and LongCat 2.5 Free.",
+      "Seaglass Alpha Free replaces the 1M text lane; Super VL replaces the 1M image lane.",
+      "Tidepool Alpha Free is listed under opencode/ only and returns Model unavailable.",
+      "Hy4 flash closes 2026-11-30. Codex credential expiry moved to 2026-12-09.",
+      "Console account formerly labelled Ronaldo is now Github; the key id stays opencode-ronaldo."
+    ]
+  },
+  "sources": [
+    {
+      "type": "docs",
+      "url": "https://opencode.ai/docs/console/models",
+      "checked": "2026-11-30"
+    },
+    {
+      "type": "docs",
+      "url": "https://opencode.ai/docs/console/models",
+      "checked": "2026-11-30",
+      "note": "Deprecated table and live probes retire Inkling 2 Small Free and LongCat 2.5 Free on 2026-11-30."
+    },
+    {
+      "type": "benchmark",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small",
+      "checked": "2026-11-18",
+      "note": "Head-to-head covering Inkling 2 Small, GLM-5.3-Flash, MiMo V2.6 Flash, MiniMax M3.1 Flash, DeepSeek V4.1 Flash. Inkling, GLM, and MiniMax are now retired."
+    },
+    {
+      "type": "catalog",
+      "url": "/usr/local/share/fm/catalog.json",
+      "checked": "2026-11-30",
+      "sha256": "0de16cc1f849e5955694c9fc73be9ddff1edd158d730e5f2777b704dc2752f31"
+    },
+    {
+      "type": "catalog",
+      "url": "https://models.dev/api.json",
+      "checked": "2026-11-30",
+      "note": "Used for limits, modalities, release dates, and reasoning options."
+    },
+    {
+      "type": "gateway",
+      "url": "http://127.0.0.1:20128/v1/models",
+      "checked": "2026-11-30",
+      "note": "445 advertised entries; 363 catalog rows."
+    }
+  ],
+  "validation": {
+    "freeCount": 10,
+    "providerCount": 10,
+    "missingEnrichment": [],
+    "allCostTiersZero": true,
+    "consoleListedFree": 10,
+    "unmeasuredProviders": [
+      "omniroute"
+    ],
+    "cliRefs": 211,
+    "gatewayLiveEntries": 445,
+    "gatewayCatalogEntries": 363,
+    "gatewayWiredRefs": 96,
+    "reachabilityProbe": {
+      "date": "2026-11-30",
+      "passed": 10,
+      "failed": 0,
+      "method": "One short chat call per live Console free model; latency recorded before the account throttle.",
+      "failedRefs": [],
+      "timesSeconds": {
+        "nemotron-3.5-lightning-free": 1,
+        "flint-40b-free": 2,
+        "nemotron-3.5-super-vl-free": 2,
+        "big-pickle": 3,
+        "deepseek-v4.1-flash-free": 4,
+        "hy4-flash-free": 4,
+        "mimo-v2.6-flash-free": 4,
+        "iceman-free": 9,
+        "beam-free": 13,
+        "seaglass-alpha-free": 20
+      },
+      "phantomRefs": [
+        "opencode/tidepool-alpha-free: listed, Model unavailable"
+      ],
+      "retiredRefs": [
+        "opencode/inkling-2-small-free: ModelDeprecated",
+        "opencode/longcat-2.5-free: ModelDeprecated"
+      ]
+    },
+    "gatewayProbe": {
+      "date": "2026-11-18",
+      "passed": 2,
+      "failed": 0,
+      "refs": [
+        "omni-codex/codex/gpt-5.6-luna (6 s)",
+        "omni-codex/codex/gpt-5.6-terra (6 s)"
+      ],
+      "note": "Carry-forward. On 2026-11-30 the Codex CLI probe exits 0 with empty stdout, so the PDF route is unverified."
+    },
+    "prefixResidencyProbe": {
+      "date": "2026-11-30",
+      "method": "<prefix>/hy4-flash-free, one short chat call",
+      "results": {
+        "opencode": "OK via subagent",
+        "opencode-college": "429 Free usage limit reached",
+        "opencode-personal": "429 Free usage limit reached",
+        "opencode-ronaldo": "429 Free usage limit reached"
+      },
+      "note": "Account throttle, not a model failure. The OAuth prefix served the Hy4 subagent."
+    },
+    "authProviders": 3,
+    "configKeyMaterial": false
+  }
+}
