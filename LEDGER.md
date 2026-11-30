@@ -105,9 +105,9 @@ Tested variant syntax on 2026-11-30:
 
 | Ref | `#high` | Note |
 | :--- | :--- | :--- |
-| `opencode-college/deepseek-v4.1-flash-free` | works | Also `#low`, `#max` |
-| `opencode-college/hy4-flash-free` | works | Also `#none`; ends today |
-| `opencode-college/flint-40b-free` | works | Also `#low`, `#medium`, `#xhigh`, `#max` |
+| `opencode-college/deepseek-v4.1-flash-free` | works | Listed: `#low`, `#max` |
+| `opencode-college/hy4-flash-free` | works | Listed: `#none`; ends today |
+| `opencode-college/flint-40b-free` | works | Listed: `#low`, `#medium`, `#xhigh`, `#max` |
 | `opencode-college/seaglass-alpha-free` | rejects | Use the base ref |
 | `opencode-college/nemotron-3.5-super-vl-free` | rejects | Use the base ref, despite listed tiers |
 | `opencode-college/beam-free` | rejects | Use the base ref |
