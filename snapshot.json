@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "ledgerVersion": 2,
-  "runId": "2026-11-18-arch-btw",
-  "runDate": "2026-11-18",
-  "collectedAt": "2026-11-18T11:12:40Z",
-  "catalogPulledAt": "2026-11-18T11:12:40Z",
+  "runId": "2026-11-30-arch-btw",
+  "runDate": "2026-11-30",
+  "collectedAt": "2026-11-30T15:26:27Z",
+  "catalogPulledAt": "2026-11-30T15:26:27Z",
   "definitions": {
     "freeModel": "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
     "stableKey": "providerID/modelID",
@@ -15,8 +15,8 @@
     "hostname": "arch-btw",
     "os": "Arch Linux ARM64 chroot",
     "user": "amol",
-    "opencodeVersion": "2.3.2",
-    "opencodeRaw": "opencode v2.3.2",
+    "opencodeVersion": "2.4.3",
+    "opencodeRaw": "opencode v2.4.3",
     "installPath": "/usr/bin/opencode",
     "shell": "bash"
   },
@@ -114,24 +114,24 @@
         "hidden": true
       }
     ],
-    "agentsNote": "orchestrator is defined in opencode.json on opencode-college/longcat-2.5-free. That file was not edited this run; the routing change is ledger policy only.",
+    "agentsNote": "documents.md and opencode.json updated 2026-11-30. The running background server keeps the old bindings until it reloads.",
     "defaultModel": {
-      "providerID": "opencode",
+      "providerID": "opencode-college",
       "model": "deepseek-v4.1-flash-free"
     },
     "smallModel": {
-      "providerID": "omni-codex",
-      "model": "codex/gpt-5.6-luna"
+      "providerID": "opencode-college",
+      "model": "nemotron-3.5-lightning-free"
     },
     "orchestratorAgent": {
       "id": "orchestrator",
       "providerID": "opencode-college",
-      "model": "longcat-2.5-free",
-      "active": false
+      "model": "deepseek-v4.1-flash-free",
+      "active": true
     }
   },
   "catalog": {
-    "totalModels": 237,
+    "totalModels": 211,
     "providerCount": 12,
     "providers": [
       {
@@ -219,7 +219,7 @@
         "doc": null
       },
       "opencode-ronaldo": {
-        "name": "Console Ronaldo",
+        "name": "Console Github",
         "api": "https://opencode.ai/inference/openai/v1",
         "env": "OPENCODE_API_KEY",
         "doc": null
@@ -232,12 +232,12 @@
         "measured": false
       }
     },
-    "catalogVisibilityNote": "CLI exposes 230 refs. The Console catalog carries hy4-flash-free under all four accounts, but the CLI lists it once. CLI Console free refs read 49 against a catalog count of 52."
+    "catalogVisibilityNote": "CLI exposes 211 refs. Console: 114 refs, 41 free-priced. Gateway: 96 refs. Tidepool is listed under opencode/ only and returns Model unavailable."
   },
   "freeTotals": {
-    "count": 11,
+    "count": 10,
     "byProvider": {
-      "opencode": 11
+      "opencode": 10
     }
   },
   "free": [
@@ -251,7 +251,7 @@
       "lastUpdated": "2026-10-16",
       "knowledgeCutoff": "2026-06-30",
       "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
-      "family": "beam",
+      "family": "beam-free",
       "canonicalModelId": "reflection/beam-1.0-501b-a23b",
       "limits": {
         "context": 1048576,
@@ -377,7 +377,7 @@
       "lastUpdated": "2026-10-17",
       "knowledgeCutoff": "2025-05",
       "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
-      "family": "deepseek-flash",
+      "family": "deepseek-flash-free",
       "canonicalModelId": "deepseek/deepseek-v4.1-flash-1017",
       "limits": {
         "context": 200000,
@@ -447,7 +447,7 @@
       "lastUpdated": "2026-10-21",
       "knowledgeCutoff": "2026-06",
       "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
-      "family": "flint",
+      "family": "flint-free",
       "canonicalModelId": "recursive/flint",
       "limits": {
         "context": 262144,
@@ -517,7 +517,7 @@
       "lastUpdated": "2026-11-16",
       "knowledgeCutoff": null,
       "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
-      "family": "Hy",
+      "family": "hy-flash-free",
       "canonicalModelId": "tencent/hy4-flash",
       "limits": {
         "context": 1048576,
@@ -552,7 +552,7 @@
       "interleavedField": null,
       "attachment": true,
       "temperature": true,
-      "openWeights": false,
+      "openWeights": true,
       "cost": "all published tiers 0",
       "authEnvVar": "OPENCODE_API_KEY",
       "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
@@ -569,7 +569,7 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": "CLI lists this ref once under opencode/. The Console catalog carries it under all four accounts."
+      "notes": "Promotion ends 2026-11-30."
     },
     {
       "ref": "opencode/iceman-free",
@@ -602,7 +602,6 @@
       "structuredOutput": null,
       "interleavedField": null,
       "attachment": false,
-      "temperature": null,
       "openWeights": false,
       "cost": "all published tiers 0",
       "authEnvVar": "OPENCODE_API_KEY",
@@ -611,139 +610,6 @@
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "may-use-during-free-period",
       "policyNote": "During its free period, collected data is retained and used to improve the model.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
-      "inConsoleFreeList": true,
-      "prefixes": [
-        "opencode",
-        "opencode-college",
-        "opencode-personal",
-        "opencode-ronaldo"
-      ],
-      "notes": null
-    },
-    {
-      "ref": "opencode/inkling-2-small-free",
-      "provider": "opencode",
-      "modelId": "inkling-2-small-free",
-      "name": "Inkling 2 Small Free",
-      "status": "active",
-      "releasedDate": "2026-11-05",
-      "lastUpdated": "2026-11-12",
-      "knowledgeCutoff": null,
-      "description": "Inkling 2 Small, free for a limited time",
-      "family": "ling",
-      "canonicalModelId": "thinkingmachines/inkling-2-small",
-      "limits": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "toolCall": true,
-      "reasoning": true,
-      "reasoningOptions": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "minimal",
-            "low",
-            "medium",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "hostVariants": [
-        "none",
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "max"
-      ],
-      "structuredOutput": null,
-      "interleavedField": {
-        "field": "reasoning_content"
-      },
-      "attachment": true,
-      "temperature": true,
-      "openWeights": true,
-      "cost": "all published tiers 0",
-      "authEnvVar": "OPENCODE_API_KEY",
-      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
-      "endpointKind": "console",
-      "sdkPackage": "@ai-sdk/openai-compatible",
-      "policyClass": "may-train",
-      "policyNote": "Data is retained and may be used to monitor real-world performance and for model training.",
-      "regionRestricted": true,
-      "regionBlocklist": [
-        "regional blocklist applies"
-      ],
-      "inConsoleFreeList": true,
-      "prefixes": [
-        "opencode",
-        "opencode-college",
-        "opencode-personal",
-        "opencode-ronaldo"
-      ],
-      "notes": null
-    },
-    {
-      "ref": "opencode/longcat-2.5-free",
-      "provider": "opencode",
-      "modelId": "longcat-2.5-free",
-      "name": "LongCat 2.5 Free",
-      "status": "active",
-      "releasedDate": "2026-11-02",
-      "lastUpdated": "2026-11-02",
-      "knowledgeCutoff": null,
-      "description": "Meituan's multimodal reasoning model for long-horizon coding and agent tasks, with visual understanding and a 1M-token context window",
-      "family": "longcat",
-      "canonicalModelId": "meituan/longcat-2.5",
-      "limits": {
-        "context": 1000000,
-        "output": 262144
-      },
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "toolCall": true,
-      "reasoning": true,
-      "reasoningOptions": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "hostVariants": [],
-      "structuredOutput": null,
-      "interleavedField": {
-        "field": "reasoning_content"
-      },
-      "attachment": true,
-      "temperature": false,
-      "openWeights": false,
-      "cost": "all published tiers 0",
-      "authEnvVar": "OPENCODE_API_KEY",
-      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
-      "endpointKind": "console",
-      "sdkPackage": "@ai-sdk/openai-compatible",
-      "policyClass": "zero-retention",
-      "policyNote": "Prompts and other inputs are not used for training or retained. Hosted in China.",
       "regionRestricted": false,
       "regionBlocklist": [],
       "inConsoleFreeList": true,
@@ -765,7 +631,7 @@
       "lastUpdated": "2026-09-22",
       "knowledgeCutoff": null,
       "description": "MiMo Flash model for multimodal coding agents and long-context automation",
-      "family": "mimo",
+      "family": "mimo-flash-free",
       "canonicalModelId": "xiaomi/mimo-v2.6-flash",
       "limits": {
         "context": 200000,
@@ -821,7 +687,7 @@
       "lastUpdated": "2026-08-11",
       "knowledgeCutoff": "2025-09",
       "description": "Fast NVIDIA Nemotron MoE for reliable agentic tasks across enterprise workloads",
-      "family": "nemotron",
+      "family": "nemotron-lightning-free",
       "canonicalModelId": "nvidia/nemotron-3.5-lightning",
       "limits": {
         "context": 262144,
@@ -874,7 +740,7 @@
       "lastUpdated": "2026-10-15",
       "knowledgeCutoff": null,
       "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
-      "family": "nemotron",
+      "family": "nemotron-super-free",
       "canonicalModelId": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "limits": {
         "context": 1048576,
@@ -937,124 +803,193 @@
         "opencode-ronaldo"
       ],
       "notes": null
+    },
+    {
+      "ref": "opencode/seaglass-alpha-free",
+      "provider": "opencode",
+      "modelId": "seaglass-alpha-free",
+      "name": "Seaglass Alpha Free",
+      "status": "active",
+      "releasedDate": "2026-11-26",
+      "lastUpdated": "2026-11-26",
+      "knowledgeCutoff": null,
+      "description": "Stealth reasoning model, free for a limited time",
+      "family": null,
+      "canonicalModelId": null,
+      "limits": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "toolCall": true,
+      "reasoning": true,
+      "reasoningOptions": [
+        {
+          "type": "effort",
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "hostVariants": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "structuredOutput": null,
+      "interleavedField": {
+        "field": "reasoning_content"
+      },
+      "attachment": false,
+      "temperature": true,
+      "openWeights": false,
+      "cost": "all published tiers 0",
+      "authEnvVar": "OPENCODE_API_KEY",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "endpointKind": "console",
+      "sdkPackage": "@ai-sdk/openai-compatible",
+      "policyClass": "not-stated",
+      "policyNote": "Catalog does not state training use or retention. Do not assume zero retention.",
+      "regionRestricted": false,
+      "regionBlocklist": [],
+      "inConsoleFreeList": true,
+      "prefixes": [
+        "opencode",
+        "opencode-college",
+        "opencode-personal",
+        "opencode-ronaldo"
+      ],
+      "notes": "New stealth promotion. Rejects reasoningEffort at the API despite listed tiers."
     }
   ],
   "drift": {
-    "added": [],
+    "added": [
+      "opencode/seaglass-alpha-free"
+    ],
     "removed": [
-      "opencode/glm-5.3-flash-free",
-      "opencode/minimax-m3.1-flash-free"
+      "opencode/inkling-2-small-free",
+      "opencode/longcat-2.5-free"
     ],
-    "changed": [
-      {
-        "ref": "opencode/glm-5.3-flash-free",
-        "fields": [
-          "status"
-        ],
-        "detail": "retired 2026-11-18; free ref absent from opencode/ and dead on the three API prefixes"
-      },
-      {
-        "ref": "opencode/minimax-m3.1-flash-free",
-        "fields": [
-          "status"
-        ],
-        "detail": "retired 2026-11-17; free ref absent from every prefix"
-      }
-    ],
+    "changed": [],
     "notes": [
-      "Console free set fell from 13 to 11 in two days.",
-      "GLM-5.3-Flash Free and MiniMax M3.1 Flash Free both moved to paid-only refs.",
-      "GLM remains listed under the three API prefixes and fails every call."
+      "Two 1M-class models retired on the same day: Inkling 2 Small Free and LongCat 2.5 Free.",
+      "Seaglass Alpha Free replaces the 1M text lane; Super VL replaces the 1M image lane.",
+      "Tidepool Alpha Free is listed under opencode/ only and returns Model unavailable.",
+      "Hy4 flash closes 2026-11-30. Codex credential expiry moved to 2026-12-09.",
+      "Console account formerly labelled Ronaldo is now Github; the key id stays opencode-ronaldo."
     ]
   },
   "sources": [
     {
       "type": "docs",
       "url": "https://opencode.ai/docs/console/models",
-      "checked": "2026-11-18"
+      "checked": "2026-11-30"
     },
     {
       "type": "docs",
       "url": "https://opencode.ai/docs/console/models",
-      "checked": "2026-11-18",
-      "note": "Deprecated table lists GLM-5.3-Flash Free on 2026-11-18 and MiniMax M3.1 Flash Free on 2026-11-17."
+      "checked": "2026-11-30",
+      "note": "Deprecated table and live probes retire Inkling 2 Small Free and LongCat 2.5 Free on 2026-11-30."
     },
     {
       "type": "benchmark",
       "url": "https://thinkingmachines.ai/news/inkling-2-small",
       "checked": "2026-11-18",
-      "note": "Head-to-head covering Inkling 2 Small, GLM-5.3-Flash, MiMo V2.6 Flash, MiniMax M3.1 Flash, DeepSeek V4.1 Flash."
+      "note": "Head-to-head covering Inkling 2 Small, GLM-5.3-Flash, MiMo V2.6 Flash, MiniMax M3.1 Flash, DeepSeek V4.1 Flash. Inkling, GLM, and MiniMax are now retired."
     },
     {
       "type": "catalog",
       "url": "/usr/local/share/fm/catalog.json",
-      "checked": "2026-11-18",
-      "sha256": "822d7c351adffd676c8d14cef4bbca8eb24daa2a38e5e4744c56bedb2637dfca"
+      "checked": "2026-11-30",
+      "sha256": "0de16cc1f849e5955694c9fc73be9ddff1edd158d730e5f2777b704dc2752f31"
+    },
+    {
+      "type": "catalog",
+      "url": "https://models.dev/api.json",
+      "checked": "2026-11-30",
+      "note": "Used for limits, modalities, release dates, and reasoning options."
     },
     {
       "type": "gateway",
       "url": "http://127.0.0.1:20128/v1/models",
-      "checked": "2026-11-18",
-      "note": "480 entries after the 3.8.53 upgrade."
+      "checked": "2026-11-30",
+      "note": "445 advertised entries; 363 catalog rows."
     }
   ],
   "validation": {
-    "freeCount": 11,
-    "providerCount": 11,
+    "freeCount": 10,
+    "providerCount": 10,
     "missingEnrichment": [],
     "allCostTiersZero": true,
-    "consoleListedFree": 11,
+    "consoleListedFree": 10,
     "unmeasuredProviders": [
       "omniroute"
     ],
-    "cliRefs": 237,
-    "gatewayLiveEntries": 480,
-    "gatewayCatalogEntries": 385,
-    "gatewayWiredRefs": 111,
+    "cliRefs": 211,
+    "gatewayLiveEntries": 445,
+    "gatewayCatalogEntries": 363,
+    "gatewayWiredRefs": 96,
     "reachabilityProbe": {
-      "date": "2026-11-18",
-      "passed": 11,
+      "date": "2026-11-30",
+      "passed": 10,
       "failed": 0,
-      "method": "opencode run -m opencode-college/<model> 'Reply with exactly: OK'",
+      "method": "One short chat call per live Console free model; latency recorded before the account throttle.",
       "failedRefs": [],
       "timesSeconds": {
         "nemotron-3.5-lightning-free": 1,
-        "big-pickle": 1,
-        "beam-free": 2,
         "flint-40b-free": 2,
-        "inkling-2-small-free": 2,
         "nemotron-3.5-super-vl-free": 2,
-        "deepseek-v4.1-flash-free": 3,
-        "hy4-flash-free": 3,
-        "iceman-free": 3,
-        "longcat-2.5-free": 4,
-        "mimo-v2.6-flash-free": 4
+        "big-pickle": 3,
+        "deepseek-v4.1-flash-free": 4,
+        "hy4-flash-free": 4,
+        "mimo-v2.6-flash-free": 4,
+        "iceman-free": 9,
+        "beam-free": 13,
+        "seaglass-alpha-free": 20
       },
       "phantomRefs": [
-        "opencode-college/glm-5.3-flash-free: listed, Model unavailable",
-        "opencode-personal/glm-5.3-flash-free: listed, Model unavailable",
-        "opencode-ronaldo/glm-5.3-flash-free: listed, Model unavailable"
+        "opencode/tidepool-alpha-free: listed, Model unavailable"
+      ],
+      "retiredRefs": [
+        "opencode/inkling-2-small-free: ModelDeprecated",
+        "opencode/longcat-2.5-free: ModelDeprecated"
       ]
     },
     "gatewayProbe": {
-      "date": "2026-11-09",
+      "date": "2026-11-18",
       "passed": 2,
       "failed": 0,
       "refs": [
-        "omni-codex/codex/gpt-5.6-luna (10 s)",
-        "omni-codex/codex/gpt-5.6-terra (3 s)"
+        "omni-codex/codex/gpt-5.6-luna (6 s)",
+        "omni-codex/codex/gpt-5.6-terra (6 s)"
       ],
-      "note": "Not re-probed on 2026-11-16. Carry-forward."
+      "note": "Carry-forward. On 2026-11-30 the Codex CLI probe exits 0 with empty stdout, so the PDF route is unverified."
     },
     "prefixResidencyProbe": {
-      "date": "2026-11-16",
-      "method": "opencode run -m <prefix>/hy4-flash-free 'say OK'",
+      "date": "2026-11-30",
+      "method": "<prefix>/hy4-flash-free, one short chat call",
       "results": {
-        "opencode": "OK",
-        "opencode-college": "OK",
-        "opencode-personal": "OK",
-        "opencode-ronaldo": "OK after one overloaded retry"
-      }
+        "opencode": "OK via subagent",
+        "opencode-college": "429 Free usage limit reached",
+        "opencode-personal": "429 Free usage limit reached",
+        "opencode-ronaldo": "429 Free usage limit reached"
+      },
+      "note": "Account throttle, not a model failure. The OAuth prefix served the Hy4 subagent."
     },
     "authProviders": 3,
     "configKeyMaterial": false
