@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ledgerVersion": 2,
-  "runId": "2026-11-30-arch-btw",
-  "runDate": "2026-11-30",
-  "collectedAt": "2026-11-30T15:26:27Z",
-  "catalogPulledAt": "2026-11-30T15:26:27Z",
+  "runId": "2026-12-01-arch-btw",
+  "runDate": "2026-12-01",
+  "collectedAt": "2026-12-01T19:20:23Z",
+  "catalogPulledAt": "2026-12-01T19:08:32Z",
   "definitions": {
     "freeModel": "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
     "stableKey": "providerID/modelID",
-    "scope": "Models resolvable by OpenCode on the recording device. Big Pickle is excluded by preference.",
+    "scope": "All 10 distinct live Console free chat models resolvable by OpenCode on this device (9 routable + 1 archived by preference: opencode/big-pickle).",
     "evidenceTags": "C host catalog, D models.dev, O OpenCode docs, A auth list, H host probe."
   },
   "device": {
@@ -34,9 +34,7 @@
       "db": "/home/amol/.local/share/opencode/opencode.db"
     },
     "configSources": [
-      "/home/amol/.config/opencode/opencode.json",
-      "/home/amol/.config/opencode",
-      "/home/amol/opencode.json"
+      "/home/amol/.config/opencode/opencode.json"
     ],
     "auth": [
       {
@@ -53,12 +51,12 @@
       },
       {
         "provider": "opencode-ronaldo",
-        "credential": "Console API key (display: Github)",
+        "credential": "Console API key",
         "method": "stored",
         "valuesRecorded": false
       }
     ],
-    "gatewayKey": "from the gateway env file, not auth.json",
+    "gatewayKey": "OMNIROUTE_API_KEY env or ~/.omniroute/.env / auth.json (never recorded)",
     "localServers": [
       {
         "port": 11434,
@@ -81,40 +79,58 @@
       {
         "id": "build",
         "mode": "primary",
-        "hidden": false
+        "hidden": false,
+        "model": null
       },
       {
         "id": "compaction",
         "mode": "primary",
-        "hidden": true
+        "hidden": true,
+        "model": "opencode-college/beam-free"
+      },
+      {
+        "id": "documents",
+        "mode": "subagent",
+        "hidden": false,
+        "model": "opencode-college/nemotron-3.5-super-vl-free"
       },
       {
         "id": "explore",
         "mode": "subagent",
-        "hidden": false
+        "hidden": false,
+        "model": "opencode-personal/deepseek-v4.1-flash-free"
       },
       {
         "id": "general",
         "mode": "subagent",
-        "hidden": false
+        "hidden": false,
+        "model": "opencode-personal/deepseek-v4.1-flash-free"
+      },
+      {
+        "id": "orchestrator",
+        "mode": "primary",
+        "hidden": false,
+        "model": "opencode-college/deepseek-v4.1-flash-free"
       },
       {
         "id": "plan",
         "mode": "primary",
-        "hidden": false
+        "hidden": false,
+        "model": null
       },
       {
         "id": "summary",
         "mode": "primary",
-        "hidden": true
+        "hidden": true,
+        "model": null
       },
       {
         "id": "title",
         "mode": "primary",
-        "hidden": true
+        "hidden": true,
+        "model": "opencode-college/nemotron-3.5-lightning-free"
       }
     ],
-    "agentsNote": "documents.md and opencode.json updated 2026-11-30. The running background server keeps the old bindings until it reloads.",
     "defaultModel": {
       "providerID": "opencode-college",
       "model": "deepseek-v4.1-flash-free"
@@ -128,70 +144,122 @@
       "providerID": "opencode-college",
       "model": "deepseek-v4.1-flash-free",
       "active": true
+    },
+    "compactionAgent": {
+      "id": "compaction",
+      "providerID": "opencode-college",
+      "model": "beam-free",
+      "active": true
+    },
+    "documentsAgent": {
+      "id": "documents",
+      "providerID": "opencode-college",
+      "model": "nemotron-3.5-super-vl-free",
+      "active": true
+    },
+    "gateway": {
+      "version": "3.8.54",
+      "status": "healthy",
+      "connectionsConfigured": 14,
+      "connectionsActive": 13,
+      "connectionsUnavailable": 1,
+      "expiries": [
+        {
+          "provider": "cline",
+          "name": "ronaldoamol.9699@gmail.com",
+          "expires": "2026-12-02",
+          "state": "active"
+        },
+        {
+          "provider": "codex",
+          "name": "ronaldoamol.9699@gmail.com",
+          "expires": "2026-12-09",
+          "state": "active"
+        },
+        {
+          "provider": "codex",
+          "name": "amolshukla.bcr21221@imsnoida.com",
+          "expires": "2026-12-09",
+          "state": "active"
+        }
+      ]
     }
   },
   "catalog": {
-    "totalModels": 211,
+    "totalModels": 207,
     "providerCount": 12,
     "providers": [
       {
         "id": "opencode",
         "name": "OpenCode OAuth",
-        "models": 89,
-        "freeModels": 10
+        "models": 83,
+        "freeModels": 11
       },
       {
         "id": "opencode-college",
         "name": "Console College",
-        "models": 12,
-        "freeModels": 11
+        "models": 10,
+        "freeModels": 10,
+        "catalogModels": 73,
+        "catalogDecisionModels": 1
       },
       {
         "id": "opencode-personal",
         "name": "Console Personal",
-        "models": 12,
-        "freeModels": 11
+        "models": 10,
+        "freeModels": 10,
+        "catalogModels": 109,
+        "catalogDecisionModels": 1
       },
       {
         "id": "opencode-ronaldo",
-        "name": "Console Ronaldo",
-        "models": 12,
-        "freeModels": 11
-      },
-      {
-        "id": "omni-codex",
-        "name": "Gateway Codex",
-        "models": 22
-      },
-      {
-        "id": "omni-openrouter",
-        "name": "Gateway OpenRouter",
-        "models": 78
-      },
-      {
-        "id": "omni-mistral",
-        "name": "Gateway Mistral",
-        "models": 52
+        "name": "Console Github",
+        "models": 10,
+        "freeModels": 10,
+        "catalogModels": 109,
+        "catalogDecisionModels": 1
       },
       {
         "id": "omni-aihorde",
         "name": "Gateway AI Horde",
-        "models": 184
-      },
-      {
-        "id": "omni-gemini",
-        "name": "Gateway Gemini",
-        "models": 46
-      },
-      {
-        "id": "omni-groq",
-        "name": "Gateway Groq",
-        "models": 15
+        "models": 12,
+        "catalogModels": 152
       },
       {
         "id": "omni-cline",
         "name": "Gateway Cline",
-        "models": 15
+        "models": 11,
+        "catalogModels": 11
+      },
+      {
+        "id": "omni-codex",
+        "name": "Gateway Codex",
+        "models": 5,
+        "catalogModels": 13
+      },
+      {
+        "id": "omni-gemini",
+        "name": "Gateway Gemini",
+        "models": 23,
+        "catalogModels": 50
+      },
+      {
+        "id": "omni-groq",
+        "name": "Gateway Groq",
+        "models": 10,
+        "catalogModels": 17
+      },
+      {
+        "id": "omni-mistral",
+        "name": "Gateway Mistral",
+        "models": 22,
+        "catalogModels": 35
+      },
+      {
+        "id": "omni-openrouter",
+        "name": "Gateway OpenRouter",
+        "models": 10,
+        "catalogModels": 58
       },
       {
         "id": "ornith",
@@ -199,43 +267,12 @@
         "models": 1
       }
     ],
-    "providerMeta": {
-      "opencode": {
-        "name": "OpenCode",
-        "api": "https://opencode.ai/inference/openai/v1",
-        "env": "OPENCODE_API_KEY",
-        "doc": "https://opencode.ai/v2/docs/console/models/"
-      },
-      "opencode-college": {
-        "name": "Console College",
-        "api": "https://opencode.ai/inference/openai/v1",
-        "env": "OPENCODE_API_KEY",
-        "doc": null
-      },
-      "opencode-personal": {
-        "name": "Console Personal",
-        "api": "https://opencode.ai/inference/openai/v1",
-        "env": "OPENCODE_API_KEY",
-        "doc": null
-      },
-      "opencode-ronaldo": {
-        "name": "Console Github",
-        "api": "https://opencode.ai/inference/openai/v1",
-        "env": "OPENCODE_API_KEY",
-        "doc": null
-      },
-      "omniroute": {
-        "name": "OmniRoute local gateway",
-        "api": "http://localhost:20128/v1",
-        "env": null,
-        "doc": null,
-        "measured": false
-      }
-    },
-    "catalogVisibilityNote": "CLI exposes 211 refs. Console: 114 refs, 41 free-priced. Gateway: 96 refs. Tidepool is listed under opencode/ only and returns Model unavailable."
+    "catalogVisibilityNote": "CLI exposes 207 refs. Gateway catalog carries 336 rows across 7 providers (93 wired chat refs)."
   },
   "freeTotals": {
     "count": 10,
+    "routableCount": 9,
+    "archivedCount": 1,
     "byProvider": {
       "opencode": 10
     }
@@ -247,6 +284,7 @@
       "modelId": "beam-free",
       "name": "Beam Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-10-05",
       "lastUpdated": "2026-10-16",
       "knowledgeCutoff": "2026-06-30",
@@ -279,13 +317,8 @@
           ]
         }
       ],
-      "hostVariants": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
+      "hostVariants": [],
+      "rejectsReasoningEffort": true,
       "structuredOutput": true,
       "interleavedField": {
         "field": "reasoning_content"
@@ -299,11 +332,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "retained-30-days",
-      "policyNote": "Not used for training. Data is retained for 30 days for safety reasons.",
-      "regionRestricted": true,
-      "regionBlocklist": [
-        "regional blocklist applies"
-      ],
+      "policyNote": "Not used for training. Retained 30 days for safety; regional blocklist applies.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -311,14 +340,15 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": null
+      "notes": "Rejects reasoningEffort at API despite listed tiers; use base ref only."
     },
     {
       "ref": "opencode/big-pickle",
       "provider": "opencode",
       "modelId": "big-pickle",
       "name": "Big Pickle",
-      "status": "active",
+      "status": "archived",
+      "archived": true,
       "releasedDate": "2025-10-17",
       "lastUpdated": "2025-10-17",
       "knowledgeCutoff": "2025-01",
@@ -342,6 +372,7 @@
       "reasoning": true,
       "reasoningOptions": [],
       "hostVariants": [],
+      "rejectsReasoningEffort": false,
       "structuredOutput": true,
       "interleavedField": {
         "field": "reasoning_content"
@@ -355,9 +386,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "may-use-during-free-period",
-      "policyNote": "During its free period, collected data may be used to improve the model.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "May improve the model during free period; retention not stated.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -365,7 +394,7 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": null
+      "notes": "Excluded from routing by preference; kept in inventory."
     },
     {
       "ref": "opencode/deepseek-v4.1-flash-free",
@@ -373,6 +402,7 @@
       "modelId": "deepseek-v4.1-flash-free",
       "name": "DeepSeek V4.1 Flash Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-10-17",
       "lastUpdated": "2026-10-17",
       "knowledgeCutoff": "2025-05",
@@ -412,6 +442,7 @@
         "high",
         "max"
       ],
+      "rejectsReasoningEffort": false,
       "structuredOutput": true,
       "interleavedField": {
         "field": "reasoning_content"
@@ -425,9 +456,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "zero-retention",
-      "policyNote": "Prompts and responses are not used for training. Console states a zero-retention policy for these routes.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "Prompts and responses are not used for training (zero retention).",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -443,6 +472,7 @@
       "modelId": "flint-40b-free",
       "name": "Flint 40B Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-10-21",
       "lastUpdated": "2026-10-21",
       "knowledgeCutoff": "2026-06",
@@ -482,6 +512,7 @@
         "xhigh",
         "max"
       ],
+      "rejectsReasoningEffort": false,
       "structuredOutput": true,
       "interleavedField": {
         "field": "reasoning_content"
@@ -495,9 +526,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "may-use-during-free-period",
-      "policyNote": "During the free period, collected data may be used to improve the model. Data is retained for 30 days.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "May use data during free period; retained 30 days.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -513,6 +542,7 @@
       "modelId": "hy4-flash-free",
       "name": "Hy4 flash Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-11-16",
       "lastUpdated": "2026-11-16",
       "knowledgeCutoff": null,
@@ -548,6 +578,7 @@
         "none",
         "high"
       ],
+      "rejectsReasoningEffort": false,
       "structuredOutput": null,
       "interleavedField": null,
       "attachment": true,
@@ -559,9 +590,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "zero-retention",
-      "policyNote": "OpenCode states ZDR for the Hy4 flash free window.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "Zero retention stated for the free promotional window.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -569,7 +598,7 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": "Promotion ends 2026-11-30."
+      "notes": "Promotional priority expired 2026-11-30; still live in Console."
     },
     {
       "ref": "opencode/iceman-free",
@@ -577,6 +606,7 @@
       "modelId": "iceman-free",
       "name": "Iceman Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-11-06",
       "lastUpdated": "2026-11-06",
       "knowledgeCutoff": null,
@@ -599,9 +629,11 @@
       "reasoning": true,
       "reasoningOptions": [],
       "hostVariants": [],
+      "rejectsReasoningEffort": false,
       "structuredOutput": null,
       "interleavedField": null,
       "attachment": false,
+      "temperature": true,
       "openWeights": false,
       "cost": "all published tiers 0",
       "authEnvVar": "OPENCODE_API_KEY",
@@ -609,9 +641,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "may-use-during-free-period",
-      "policyNote": "During its free period, collected data is retained and used to improve the model.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "Retained and used to improve the model during free period.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -627,6 +657,7 @@
       "modelId": "mimo-v2.6-flash-free",
       "name": "MiMo-V2.6-Flash Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-09-22",
       "lastUpdated": "2026-09-22",
       "knowledgeCutoff": null,
@@ -652,6 +683,7 @@
       "reasoning": true,
       "reasoningOptions": [],
       "hostVariants": [],
+      "rejectsReasoningEffort": false,
       "structuredOutput": null,
       "interleavedField": {
         "field": "reasoning_content"
@@ -665,9 +697,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "may-use-during-free-period",
-      "policyNote": "During its free period, collected data may be used to improve the model.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "Collected during free period to improve the model.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -683,6 +713,7 @@
       "modelId": "nemotron-3.5-lightning-free",
       "name": "Nemotron 3.5 Lightning Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-08-11",
       "lastUpdated": "2026-08-11",
       "knowledgeCutoff": "2025-09",
@@ -705,6 +736,7 @@
       "reasoning": true,
       "reasoningOptions": [],
       "hostVariants": [],
+      "rejectsReasoningEffort": false,
       "structuredOutput": true,
       "interleavedField": {
         "field": "reasoning_content"
@@ -718,9 +750,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "nvidia-trial-terms",
-      "policyNote": "NVIDIA free endpoint. Trial use only. Do not submit personal or confidential data. Use is logged for security and product improvement and is not linked to identity.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "NVIDIA trial terms: logged for security/product improvement, unlinked to identity.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -736,6 +766,7 @@
       "modelId": "nemotron-3.5-super-vl-free",
       "name": "Nemotron 3.5 Super VL Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-10-15",
       "lastUpdated": "2026-10-15",
       "knowledgeCutoff": null,
@@ -771,14 +802,8 @@
           ]
         }
       ],
-      "hostVariants": [
-        "none",
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
+      "hostVariants": [],
+      "rejectsReasoningEffort": true,
       "structuredOutput": null,
       "interleavedField": {
         "field": "reasoning_content"
@@ -792,9 +817,7 @@
       "endpointKind": "console",
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "nvidia-trial-terms",
-      "policyNote": "NVIDIA free endpoint. Trial use only. Do not submit personal or confidential data. Use is logged for security and product improvement and is not linked to identity.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
+      "policyNote": "NVIDIA trial terms: logged for security/product improvement, unlinked to identity.",
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -802,7 +825,7 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": null
+      "notes": "Rejects reasoningEffort at API despite listed tiers; use base ref only."
     },
     {
       "ref": "opencode/seaglass-alpha-free",
@@ -810,6 +833,7 @@
       "modelId": "seaglass-alpha-free",
       "name": "Seaglass Alpha Free",
       "status": "active",
+      "archived": false,
       "releasedDate": "2026-11-26",
       "lastUpdated": "2026-11-26",
       "knowledgeCutoff": null,
@@ -843,14 +867,8 @@
           ]
         }
       ],
-      "hostVariants": [
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
+      "hostVariants": [],
+      "rejectsReasoningEffort": true,
       "structuredOutput": null,
       "interleavedField": {
         "field": "reasoning_content"
@@ -865,8 +883,6 @@
       "sdkPackage": "@ai-sdk/openai-compatible",
       "policyClass": "not-stated",
       "policyNote": "Catalog does not state training use or retention. Do not assume zero retention.",
-      "regionRestricted": false,
-      "regionBlocklist": [],
       "inConsoleFreeList": true,
       "prefixes": [
         "opencode",
@@ -874,7 +890,7 @@
         "opencode-personal",
         "opencode-ronaldo"
       ],
-      "notes": "New stealth promotion. Rejects reasoningEffort at the API despite listed tiers."
+      "notes": "Rejects reasoningEffort at API despite listed tiers; use base ref only."
     }
   ],
   "drift": {
@@ -913,37 +929,31 @@
       "note": "Head-to-head covering Inkling 2 Small, GLM-5.3-Flash, MiMo V2.6 Flash, MiniMax M3.1 Flash, DeepSeek V4.1 Flash. Inkling, GLM, and MiniMax are now retired."
     },
     {
-      "type": "catalog",
-      "url": "/usr/local/share/fm/catalog.json",
-      "checked": "2026-11-30",
-      "sha256": "0de16cc1f849e5955694c9fc73be9ddff1edd158d730e5f2777b704dc2752f31"
-    },
-    {
-      "type": "catalog",
-      "url": "https://models.dev/api.json",
-      "checked": "2026-11-30",
-      "note": "Used for limits, modalities, release dates, and reasoning options."
-    },
-    {
       "type": "gateway",
       "url": "http://127.0.0.1:20128/v1/models",
       "checked": "2026-11-30",
       "note": "445 advertised entries; 363 catalog rows."
+    },
+    {
+      "type": "catalog",
+      "url": "/usr/local/share/fm/catalog.json",
+      "checked": "2026-12-01",
+      "sha256": "a2bed58b40975813dfda522fed233d3881cbba3d3775353e3f9b5da974698dde"
     }
   ],
   "validation": {
     "freeCount": 10,
-    "providerCount": 10,
+    "providerCount": 12,
     "missingEnrichment": [],
     "allCostTiersZero": true,
     "consoleListedFree": 10,
     "unmeasuredProviders": [
       "omniroute"
     ],
-    "cliRefs": 211,
+    "cliRefs": 207,
     "gatewayLiveEntries": 445,
-    "gatewayCatalogEntries": 363,
-    "gatewayWiredRefs": 96,
+    "gatewayCatalogEntries": 336,
+    "gatewayWiredRefs": 93,
     "reachabilityProbe": {
       "date": "2026-11-30",
       "passed": 10,
@@ -992,6 +1002,12 @@
       "note": "Account throttle, not a model failure. The OAuth prefix served the Hy4 subagent."
     },
     "authProviders": 3,
-    "configKeyMaterial": false
+    "configKeyMaterial": false,
+    "routableCount": 9,
+    "archivedCount": 1,
+    "consoleDecisionModels": 1,
+    "phantomRefs": [
+      "opencode/tidepool-alpha-free: listed in CLI, absent from API prefixes"
+    ]
   }
 }

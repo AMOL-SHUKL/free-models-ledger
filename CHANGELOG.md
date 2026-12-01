@@ -2,6 +2,14 @@
 
 Newest first. One entry per run. Format: `snapshot(YYYY-MM-DD): +added -removed changed`.
 
+## 2026-12-01, snapshot(2026-12-01): +0 -0 10 changed
+
+- Merged `snapshot/2026-11-30` into `main` and rescued `test.sh` checks from `audit/arch-btw-hardening`.
+- Added deterministic `scripts/sync-ledger.mjs`, `scripts/verify-ledger.mjs` (enforcing V1-V13), and updated `test.sh` + `UPDATE.md`.
+- Fixed `snapshot.json` provider sum math (`totalModels=207`), `hy4-flash-free` `openWeights: true`, empty `hostVariants` for models rejecting `reasoningEffort`, `big-pickle` archive consistency, and live `host.agents` inclusion.
+- Trimmed `LEDGER.md` from 44,727 B to 13,800 B with 4 `AUTO` blocks (`inventory`, `cards`, `devices`, `stats`).
+- Removed expired `hy4-flash-free` promotional priority (passed 2026-11-30), reconciled `cline` expiry (`2026-12-02` live / `2026-11-30` window), and standardized compaction on `opencode-college/beam-free` in `LEDGER.md` and `MODEL_ROUTING.md`.
+
 ## 2026-11-30, snapshot(2026-11-30): +1 -2 0 changed
 
 - Console free chat set fell from 11 to 10. `inkling-2-small-free` and `longcat-2.5-free` both returned `ModelDeprecated` and left the CLI and catalog on 2026-11-30.
