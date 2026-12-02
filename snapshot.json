@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "ledgerVersion": 2,
-  "runId": "2026-12-01-arch-btw",
-  "runDate": "2026-12-01",
-  "collectedAt": "2026-12-01T19:20:23Z",
-  "catalogPulledAt": "2026-12-01T19:08:32Z",
+  "runId": "2026-12-02-arch-btw",
+  "runDate": "2026-12-02",
+  "collectedAt": "2026-12-02T11:00:42Z",
+  "catalogPulledAt": "2026-12-02T11:00:39Z",
   "definitions": {
     "freeModel": "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
     "stableKey": "providerID/modelID",
-    "scope": "All 10 distinct live Console free chat models resolvable by OpenCode on this device (9 routable + 1 archived by preference: opencode/big-pickle).",
+    "scope": "All 9 distinct live Console free chat models resolvable by OpenCode on this device (8 routable + 1 archived by preference: opencode/big-pickle).",
     "evidenceTags": "C host catalog, D models.dev, O OpenCode docs, A auth list, H host probe."
   },
   "device": {
@@ -148,7 +148,7 @@
     "compactionAgent": {
       "id": "compaction",
       "providerID": "opencode-college",
-      "model": "beam-free",
+      "model": "seaglass-alpha-free",
       "active": true
     },
     "documentsAgent": {
@@ -186,44 +186,44 @@
     }
   },
   "catalog": {
-    "totalModels": 207,
+    "totalModels": 202,
     "providerCount": 12,
     "providers": [
       {
         "id": "opencode",
         "name": "OpenCode OAuth",
-        "models": 83,
-        "freeModels": 11
+        "models": 82,
+        "freeModels": 10
       },
       {
         "id": "opencode-college",
         "name": "Console College",
-        "models": 10,
-        "freeModels": 10,
-        "catalogModels": 73,
+        "models": 9,
+        "freeModels": 9,
+        "catalogModels": 72,
         "catalogDecisionModels": 1
       },
       {
         "id": "opencode-personal",
         "name": "Console Personal",
-        "models": 10,
-        "freeModels": 10,
-        "catalogModels": 109,
+        "models": 9,
+        "freeModels": 9,
+        "catalogModels": 108,
         "catalogDecisionModels": 1
       },
       {
         "id": "opencode-ronaldo",
         "name": "Console Github",
-        "models": 10,
-        "freeModels": 10,
-        "catalogModels": 109,
+        "models": 9,
+        "freeModels": 9,
+        "catalogModels": 108,
         "catalogDecisionModels": 1
       },
       {
         "id": "omni-aihorde",
         "name": "Gateway AI Horde",
-        "models": 12,
-        "catalogModels": 152
+        "models": 11,
+        "catalogModels": 141
       },
       {
         "id": "omni-cline",
@@ -262,86 +262,22 @@
         "catalogModels": 58
       },
       {
-        "id": "ornith",
-        "name": "Local Ornith",
+        "id": "lfm3",
+        "name": "Local LFM3",
         "models": 1
       }
     ],
-    "catalogVisibilityNote": "CLI exposes 207 refs. Gateway catalog carries 336 rows across 7 providers (93 wired chat refs)."
+    "catalogVisibilityNote": "CLI exposes 202 refs. Gateway catalog carries 325 rows across 7 providers (92 wired chat refs)."
   },
   "freeTotals": {
-    "count": 10,
-    "routableCount": 9,
+    "count": 9,
+    "routableCount": 8,
     "archivedCount": 1,
     "byProvider": {
-      "opencode": 10
+      "opencode": 9
     }
   },
   "free": [
-    {
-      "ref": "opencode/beam-free",
-      "provider": "opencode",
-      "modelId": "beam-free",
-      "name": "Beam Free",
-      "status": "active",
-      "archived": false,
-      "releasedDate": "2026-10-05",
-      "lastUpdated": "2026-10-16",
-      "knowledgeCutoff": "2026-06-30",
-      "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
-      "family": "beam-free",
-      "canonicalModelId": "reflection/beam-1.0-501b-a23b",
-      "limits": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "toolCall": true,
-      "reasoning": true,
-      "reasoningOptions": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        }
-      ],
-      "hostVariants": [],
-      "rejectsReasoningEffort": true,
-      "structuredOutput": true,
-      "interleavedField": {
-        "field": "reasoning_content"
-      },
-      "attachment": false,
-      "temperature": true,
-      "openWeights": true,
-      "cost": "all published tiers 0",
-      "authEnvVar": "OPENCODE_API_KEY",
-      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
-      "endpointKind": "console",
-      "sdkPackage": "@ai-sdk/openai-compatible",
-      "policyClass": "retained-30-days",
-      "policyNote": "Not used for training. Retained 30 days for safety; regional blocklist applies.",
-      "inConsoleFreeList": true,
-      "prefixes": [
-        "opencode",
-        "opencode-college",
-        "opencode-personal",
-        "opencode-ronaldo"
-      ],
-      "notes": "Rejects reasoningEffort at API despite listed tiers; use base ref only."
-    },
     {
       "ref": "opencode/big-pickle",
       "provider": "opencode",
@@ -937,12 +873,12 @@
     {
       "type": "catalog",
       "url": "/usr/local/share/fm/catalog.json",
-      "checked": "2026-12-01",
-      "sha256": "a2bed58b40975813dfda522fed233d3881cbba3d3775353e3f9b5da974698dde"
+      "checked": "2026-12-02",
+      "sha256": "58bad379b8d27e4cdf5e2bd4ece962feefdeab62903baa85e41fed1c088bb51d"
     }
   ],
   "validation": {
-    "freeCount": 10,
+    "freeCount": 9,
     "providerCount": 12,
     "missingEnrichment": [],
     "allCostTiersZero": true,
@@ -950,10 +886,10 @@
     "unmeasuredProviders": [
       "omniroute"
     ],
-    "cliRefs": 207,
+    "cliRefs": 202,
     "gatewayLiveEntries": 445,
-    "gatewayCatalogEntries": 336,
-    "gatewayWiredRefs": 93,
+    "gatewayCatalogEntries": 325,
+    "gatewayWiredRefs": 92,
     "reachabilityProbe": {
       "date": "2026-11-30",
       "passed": 10,
@@ -1003,7 +939,7 @@
     },
     "authProviders": 3,
     "configKeyMaterial": false,
-    "routableCount": 9,
+    "routableCount": 8,
     "archivedCount": 1,
     "consoleDecisionModels": 1,
     "phantomRefs": [

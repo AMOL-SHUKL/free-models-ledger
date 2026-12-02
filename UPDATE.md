@@ -52,7 +52,7 @@ Validation checklist (V1-V13):
 - V8: gateway connections with expiry dates appear in Section 6; expiry alerts raised for expired/expiring promos and credentials.
 - V9: `snapshot.catalog.totalModels` matches live `opencode models` count.
 - V10: the three routed Console API prefixes carry equal free chat counts.
-- V11: gateway connections have state and notes; `MODEL_ROUTING.md` compaction matches `opencode-college/beam-free`.
+- V11: gateway connections have state and notes; `MODEL_ROUTING.md` compaction matches `opencode-college/seaglass-alpha-free`.
 - V12: gateway connection count and model-provider count are recorded separately.
 - V13: gateway shortlist refs carry dated provenance; `LEDGER.md` stays under 15 KB.
 

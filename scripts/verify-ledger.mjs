@@ -192,7 +192,7 @@ function main() {
   const mathOk = snapshot && provSum === snapshot.catalog.totalModels;
   const hy4 = snapshot?.free?.find((m) => m.modelId === "hy4-flash-free");
   const hy4Ok = Boolean(hy4 && hy4.openWeights === true);
-  const rejectsOk = ["beam-free", "nemotron-3.5-super-vl-free", "seaglass-alpha-free"].every((id) => {
+  const rejectsOk = ["nemotron-3.5-super-vl-free", "seaglass-alpha-free"].every((id) => {
     const m = snapshot?.free?.find((x) => x.modelId === id);
     return m && Array.isArray(m.hostVariants) && m.hostVariants.length === 0;
   });
@@ -251,7 +251,7 @@ function main() {
   const equalApi = apiCounts.every((x) => x.cli === apiCounts[0].cli && x.cat === apiCounts[0].cat && x.cli === x.cat);
   check("V10", equalApi, apiCounts.map((x) => `${x.p}=${x.cli}/${x.cat}`).join(" "));
 
-  // V11: Gateway states + MODEL_ROUTING.md compaction parity (beam-free)
+  // V11: Gateway states + MODEL_ROUTING.md compaction parity (seaglass-alpha-free)
   const gwSec = section(ledger, "## 4.");
   const gwRows = gwSec.split(/\r?\n/).filter((l) => l.startsWith("| `"));
   const gwRowsOk = gwRows.length > 0 && gwRows.every((r) => {
@@ -260,11 +260,11 @@ function main() {
   });
   const routingMd = readFileSync(MODEL_ROUTING_PATH, "utf8");
   const compactionLine = routingMd.split(/\r?\n/).find((l) => /compaction/i.test(l)) ?? "";
-  const compactionOk = compactionLine.includes("opencode-college/beam-free") &&
-    !/compaction.*seaglass/i.test(routingMd) &&
+  const compactionOk = compactionLine.includes("opencode-college/seaglass-alpha-free") &&
+    !/compaction.*beam-free/i.test(routingMd) &&
     !/Use variants only on.*Hy4/i.test(routingMd) &&
-    opencodeCfg.agents?.compaction?.model === "opencode-college/beam-free";
-  check("V11", gwRowsOk && compactionOk, `gwRows=${gwRows.length}, MODEL_ROUTING compaction=beam-free:${compactionOk}`);
+    opencodeCfg.agents?.compaction?.model === "opencode-college/seaglass-alpha-free";
+  check("V11", gwRowsOk && compactionOk, `gwRows=${gwRows.length}, MODEL_ROUTING compaction=seaglass-alpha-free:${compactionOk}`);
 
   // V12: Connections (14) and model-exposing providers (7) recorded separately
   const sepOk = gwSec.includes("14 configured connections") && gwSec.includes("7 model-exposing providers") &&

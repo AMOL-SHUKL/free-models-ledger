@@ -17,7 +17,6 @@ const OPENCODE_JSON_PATH = process.env.OPENCODE_CONFIG ?? "/home/amol/.config/op
 const DOCUMENTS_MD_PATH = "/home/amol/.config/opencode/agents/documents.md";
 
 const REJECTS_REASONING_EFFORT = new Set([
-  "beam-free",
   "nemotron-3.5-super-vl-free",
   "seaglass-alpha-free",
 ]);
@@ -25,7 +24,6 @@ const ARCHIVED_MODELS = new Set(["big-pickle"]);
 const CARD_ORDER = [
   "deepseek-v4.1-flash-free",
   "seaglass-alpha-free",
-  "beam-free",
   "nemotron-3.5-super-vl-free",
   "mimo-v2.6-flash-free",
   "nemotron-3.5-lightning-free",
@@ -45,12 +43,7 @@ const MODEL_META = {
   "seaglass-alpha-free": {
     policyClass: "not-stated",
     policyNote: "Catalog does not state training use or retention. Do not assume zero retention.",
-    routeNote: "1M text and long documents. Fallback to Beam. No published benchmark; probe before use.",
-  },
-  "beam-free": {
-    policyClass: "retained-30-days",
-    policyNote: "Not used for training. Retained 30 days for safety; regional blocklist applies.",
-    routeNote: "Compaction agent, >32k single replies, 1M text fallback, cross-family review.",
+    routeNote: "1M text, compaction, >32k out. Fallback to Iceman. No published benchmark; probe before use.",
   },
   "nemotron-3.5-super-vl-free": {
     policyClass: "nvidia-trial-terms",
@@ -80,7 +73,7 @@ const MODEL_META = {
   "iceman-free": {
     policyClass: "may-use-during-free-period",
     policyNote: "Retained and used to improve the model during free period.",
-    routeNote: "Unmeasured stealth fallback for Beam (>32k out). Hold until measured run exists.",
+    routeNote: "Unmeasured stealth fallback for Seaglass (compaction, >32k out). Hold until measured run exists.",
   },
   "big-pickle": {
     policyClass: "may-use-during-free-period",
@@ -101,7 +94,7 @@ const PROVIDER_DISPLAY = {
   "omni-gemini": "Gateway Gemini",
   "omni-groq": "Gateway Groq",
   "omni-cline": "Gateway Cline",
-  ornith: "Local Ornith",
+  lfm3: "Local LFM3",
 };
 
 function parseArgs(argv) {
@@ -292,11 +285,11 @@ function renderStats(snapshot) {
   const consoleCliTotal = consoleProvs.reduce((s, p) => s + p.models, 0);
   const consoleFreeCli = consoleProvs.reduce((s, p) => s + (p.freeModels ?? 0), 0);
   const gatewayCliTotal = gatewayProvs.reduce((s, p) => s + p.models, 0);
-  const ornithCli = c.providers.find((p) => p.id === "ornith")?.models ?? 0;
+  const lfm3Cli = c.providers.find((p) => p.id === "lfm3")?.models ?? 0;
   const expiries = (gw.expiries ?? []).map((e) => `\`${e.provider}\` ${e.expires}`).join(", ") || "none";
   return [
     `- Console free chat: ${snapshot.freeTotals.count} distinct live (${snapshot.freeTotals.routableCount} routable, ${snapshot.freeTotals.archivedCount} archived \`big-pickle\`), +${v.consoleDecisionModels ?? 1} decision (\`jev-1.13-free\`), +${(v.phantomRefs ?? []).length} phantom (\`tidepool-alpha-free\`).`,
-    `- CLI refs: ${c.totalModels} total (${consoleCliTotal} Console [${consoleFreeCli} free], ${gatewayCliTotal} gateway chat across ${gatewayProvs.length} providers, ${ornithCli} \`ornith\`).`,
+    `- CLI refs: ${c.totalModels} total (${consoleCliTotal} Console [${consoleFreeCli} free], ${gatewayCliTotal} gateway chat across ${gatewayProvs.length} providers, ${lfm3Cli} \`lfm3\`).`,
     `- Gateway: ${gw.connectionsConfigured ?? 0} connections (${gw.connectionsActive ?? 0} active, ${gw.connectionsUnavailable ?? 0} unavailable). Shortlist: 7 lanes. Live promo: \`seaglass-alpha-free\`. Expired: \`hy4-flash-free\` (2026-11-30).`,
     `- Expiries (${gw.expiries?.length ?? 0}): ${expiries}. Collected: ${snapshot.runDate}.`,
   ].join("\n");
@@ -437,7 +430,7 @@ async function buildSnapshot(repoDir) {
     "opencode",
     ...apiPrefixes,
     ...Object.keys(catalog.gateway ?? {}).sort(),
-    "ornith",
+    "lfm3",
   ];
   const providers = [...new Set([...providerOrder, ...cliByProvider.keys()])]
     .filter((id) => cliByProvider.has(id) || catalog.gateway?.[id] || consoleAccounts[id])
@@ -493,7 +486,7 @@ async function buildSnapshot(repoDir) {
     definitions: {
       freeModel: "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
       stableKey: "providerID/modelID",
-      scope: "All 10 distinct live Console free chat models resolvable by OpenCode on this device (9 routable + 1 archived by preference: opencode/big-pickle).",
+      scope: `All ${free.length} distinct live Console free chat models resolvable by OpenCode on this device (${free.filter((m) => m.status === "active").length} routable + ${free.filter((m) => m.status === "archived").length} archived by preference: opencode/big-pickle).`,
       evidenceTags: "C host catalog, D models.dev, O OpenCode docs, A auth list, H host probe.",
     },
     device: {

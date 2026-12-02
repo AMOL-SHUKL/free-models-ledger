@@ -2,6 +2,12 @@
 
 Newest first. One entry per run. Format: `snapshot(YYYY-MM-DD): +added -removed changed`.
 
+## 2026-12-02, snapshot(2026-12-02): retire beam-free, switch lfm3
+
+- Console free chat set fell from 10 to 9: `opencode/beam-free` deprecated upstream on 2026-12-02 and moved to Archive (Section 7).
+- Rerouted compaction and `>32k` output from `opencode-college/beam-free` to `opencode-college/seaglass-alpha-free` (fallback `opencode-college/iceman-free`) across `opencode.json`, `MODEL_ROUTING.md`, `LEDGER.md`, and `verify-ledger.mjs` V5/V11.
+- Switched local provider references in `sync-ledger.mjs` and `LEDGER.md` from `ornith` (`Local Ornith`) to `lfm3` (`Local LFM3`).
+
 ## 2026-12-01, snapshot(2026-12-01): +0 -0 10 changed
 
 - Merged `snapshot/2026-11-30` into `main` and rescued `test.sh` checks from `audit/arch-btw-hardening`.
