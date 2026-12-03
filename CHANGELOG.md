@@ -2,6 +2,12 @@
 
 Newest first. One entry per run. Format: `snapshot(YYYY-MM-DD): +added -removed changed`.
 
+## 2026-12-03, snapshot(2026-12-03): sync 205 refs, 15 gateway connections
+
+- Refreshed live CLI catalog to 205 refs (109 Console [37 free], 95 gateway chat across 7 providers, 1 `lfm3`).
+- Recorded 15 configured OmniRoute connections (added `nvidia` Ronaldo; 14 active, 1 unavailable `felo-web`) and updated `cline` rolling expiry to `2026-12-03` in `LEDGER.md` and `verify-ledger.mjs` V12.
+- Recorded port `8080` open via `lfm3-lazy` in `AUTO:devices`.
+
 ## 2026-12-02, snapshot(2026-12-02): retire beam-free, switch lfm3
 
 - Console free chat set fell from 10 to 9: `opencode/beam-free` deprecated upstream on 2026-12-02 and moved to Archive (Section 7).

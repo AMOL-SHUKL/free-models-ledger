@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "ledgerVersion": 2,
-  "runId": "2026-12-02-arch-btw",
-  "runDate": "2026-12-02",
-  "collectedAt": "2026-12-02T11:00:42Z",
-  "catalogPulledAt": "2026-12-02T11:00:39Z",
+  "runId": "2026-12-03-arch-btw",
+  "runDate": "2026-12-03",
+  "collectedAt": "2026-12-03T06:46:47Z",
+  "catalogPulledAt": "2026-12-02T17:24:20Z",
   "definitions": {
     "freeModel": "Catalog entry whose effective price is zero on every pricing tier: input, output, cache read, cache write.",
     "stableKey": "providerID/modelID",
@@ -72,7 +72,7 @@
       },
       {
         "port": 8080,
-        "listening": false
+        "listening": true
       }
     ],
     "agents": [
@@ -86,7 +86,7 @@
         "id": "compaction",
         "mode": "primary",
         "hidden": true,
-        "model": "opencode-college/beam-free"
+        "model": "opencode-college/seaglass-alpha-free"
       },
       {
         "id": "documents",
@@ -160,20 +160,20 @@
     "gateway": {
       "version": "3.8.54",
       "status": "healthy",
-      "connectionsConfigured": 14,
-      "connectionsActive": 13,
+      "connectionsConfigured": 15,
+      "connectionsActive": 14,
       "connectionsUnavailable": 1,
       "expiries": [
-        {
-          "provider": "cline",
-          "name": "ronaldoamol.9699@gmail.com",
-          "expires": "2026-12-02",
-          "state": "active"
-        },
         {
           "provider": "codex",
           "name": "ronaldoamol.9699@gmail.com",
           "expires": "2026-12-09",
+          "state": "active"
+        },
+        {
+          "provider": "cline",
+          "name": "ronaldoamol.9699@gmail.com",
+          "expires": "2026-12-03",
           "state": "active"
         },
         {
@@ -186,7 +186,7 @@
     }
   },
   "catalog": {
-    "totalModels": 202,
+    "totalModels": 205,
     "providerCount": 12,
     "providers": [
       {
@@ -222,8 +222,8 @@
       {
         "id": "omni-aihorde",
         "name": "Gateway AI Horde",
-        "models": 11,
-        "catalogModels": 141
+        "models": 14,
+        "catalogModels": 192
       },
       {
         "id": "omni-cline",
@@ -267,7 +267,7 @@
         "models": 1
       }
     ],
-    "catalogVisibilityNote": "CLI exposes 202 refs. Gateway catalog carries 325 rows across 7 providers (92 wired chat refs)."
+    "catalogVisibilityNote": "CLI exposes 205 refs. Gateway catalog carries 376 rows across 7 providers (95 wired chat refs)."
   },
   "freeTotals": {
     "count": 9,
@@ -873,8 +873,8 @@
     {
       "type": "catalog",
       "url": "/usr/local/share/fm/catalog.json",
-      "checked": "2026-12-02",
-      "sha256": "58bad379b8d27e4cdf5e2bd4ece962feefdeab62903baa85e41fed1c088bb51d"
+      "checked": "2026-12-03",
+      "sha256": "36d02fe043badc0ed2fea0b4ce2267798e4e7f9096d1287a7d27b61281c6001c"
     }
   ],
   "validation": {
@@ -886,10 +886,10 @@
     "unmeasuredProviders": [
       "omniroute"
     ],
-    "cliRefs": 202,
+    "cliRefs": 205,
     "gatewayLiveEntries": 445,
-    "gatewayCatalogEntries": 325,
-    "gatewayWiredRefs": 92,
+    "gatewayCatalogEntries": 376,
+    "gatewayWiredRefs": 95,
     "reachabilityProbe": {
       "date": "2026-11-30",
       "passed": 10,

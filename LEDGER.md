@@ -48,17 +48,17 @@ Seven active classes. Anything absent is archived (Section 7).
 
 ## 4. Gateway
 
-14 configured connections vs 7 model-exposing providers (93 wired chat refs).
+15 configured connections vs 7 model-exposing providers (95 wired chat refs).
 
 | Connection | Auth | State | Notes |
 | :--- | :--- | :--- | :--- |
 | `codex` (ronaldoamol.9699, amolshukla.bcr21221) | OAuth (2) | working | Priority 1 -> 2; both expire 2026-12-09 |
 | `openrouter`, `mistral` | API key | working | Upstream free-tier limits |
 | `aihorde` | none | working | Anonymous shared queue (`horde/` needs key) |
-| `cline` (ronaldoamol.9699) | OAuth | partial | `beam-free` 500; paid 402; exp 2026-12-02 (2026-11-30 window) |
+| `cline` (ronaldoamol.9699) | OAuth | partial | `beam-free` 500; paid 402; exp 2026-12-03 (2026-11-30 window) |
 | `gemini` (Ronaldo Free) | API key | partial | `gemma-*` works; branded `gemini-*` 404 |
 | `groq` (main) | API key | partial | OpenCode prompt hits 413 payload too large |
-| `duckduckgo-web`, `cloudflare-playground`, `theoldllm`, `chipotle`, `uncloseai` | none | active | 5 active connections with 0 wired models |
+| `nvidia` (Ronaldo), `duckduckgo-web`, `cloudflare-playground`, `theoldllm`, `chipotle`, `uncloseai` | key/none | active | 6 active connections with 0 wired models |
 | `felo-web` | none | unavailable | Connection disabled (1 unavailable) |
 
 ## 5. Step Budget & Policy
@@ -73,7 +73,7 @@ Policy: R1 fewest steps wins; R2 quality gate first; R3 Console API -> OAuth -> 
 - **Live promo**: `seaglass-alpha-free` (2026-11-26 .. unpublished; cap unpublished; fallback `iceman-free`; base ref only; probe before use).
 - **Expired promo**: `hy4-flash-free` (2026-11-16 .. 2026-11-30; **expired 2026-11-30**; bulk priority removed, returns to DeepSeek).
 - **Retired Nov-Dec 2026**: `beam-free` (2026-12-02, deprecated upstream), `inkling-2-small-free`, `longcat-2.5-free` (2026-11-30, `ModelDeprecated`), `glm-5.3-flash-free` (11-18), `minimax-m3.1-flash-free` (11-17), `crouton-alpha-free` (11-09).
-- **Credential expiries**: `cline` ronaldoamol.9699 expires `2026-12-02` (prev `2026-11-30`; excluded from routing); `codex` (both accounts) expire `2026-12-09` (PDF fallback fails until manual OAuth re-auth).
+- **Credential expiries**: `cline` ronaldoamol.9699 expires `2026-12-03` (prev `2026-11-30`; excluded from routing); `codex` (both accounts) expire `2026-12-09` (PDF fallback fails until manual OAuth re-auth).
 
 ## 7. Archive, Do Not Route
 
@@ -125,9 +125,9 @@ Console has 9 distinct live free chat models (`AUTO:inventory`): 8 routable cand
 ## 10. Devices
 
 <!-- BEGIN AUTO:devices -->
-- **arch-btw** (Arch Linux ARM64 chroot, 2026-12-02): OpenCode `2.4.3`, OmniRoute `3.8.54` (healthy, 13/14 active).
+- **arch-btw** (Arch Linux ARM64 chroot, 2026-12-03): OpenCode `2.4.3`, OmniRoute `3.8.54` (healthy, 14/15 active).
 - Config `/home/amol/.config/opencode/opencode.json` (0 secrets): default `opencode-college/deepseek-v4.1-flash-free`, small `opencode-college/nemotron-3.5-lightning-free`, compaction `opencode-college/seaglass-alpha-free`.
-- Agents (9): `build`, `compaction`=beam-free, `documents`=nemotron-3.5-super-vl-free, `explore`=deepseek-v4.1-flash-free, `general`=deepseek-v4.1-flash-free, `orchestrator`=deepseek-v4.1-flash-free, `plan`, `summary`, `title`=nemotron-3.5-lightning-free. Ports 11434,1234,8000,8080 closed.
+- Agents (9): `build`, `compaction`=seaglass-alpha-free, `documents`=nemotron-3.5-super-vl-free, `explore`=deepseek-v4.1-flash-free, `general`=deepseek-v4.1-flash-free, `orchestrator`=deepseek-v4.1-flash-free, `plan`, `summary`, `title`=nemotron-3.5-lightning-free. Ports open: 8080; closed: 11434,1234,8000.
 <!-- END AUTO:devices -->
 
 ## 12. Privacy & Provenance
@@ -144,7 +144,7 @@ Data policy is recorded, never ranked. Keep secrets out of prompts.
 
 <!-- BEGIN AUTO:stats -->
 - Console free chat: 9 distinct live (8 routable, 1 archived `big-pickle`), +1 decision (`jev-1.13-free`), +1 phantom (`tidepool-alpha-free`).
-- CLI refs: 202 total (109 Console [37 free], 92 gateway chat across 7 providers, 1 `lfm3`).
-- Gateway: 14 connections (13 active, 1 unavailable). Shortlist: 7 lanes. Live promo: `seaglass-alpha-free`. Expired: `hy4-flash-free` (2026-11-30).
-- Expiries (3): `cline` 2026-12-02, `codex` 2026-12-09, `codex` 2026-12-09. Collected: 2026-12-02.
+- CLI refs: 205 total (109 Console [37 free], 95 gateway chat across 7 providers, 1 `lfm3`).
+- Gateway: 15 connections (14 active, 1 unavailable). Shortlist: 7 lanes. Live promo: `seaglass-alpha-free`. Expired: `hy4-flash-free` (2026-11-30).
+- Expiries (3): `codex` 2026-12-09, `cline` 2026-12-03, `codex` 2026-12-09. Collected: 2026-12-03.
 <!-- END AUTO:stats -->

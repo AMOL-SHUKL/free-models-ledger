@@ -266,9 +266,9 @@ function main() {
     opencodeCfg.agents?.compaction?.model === "opencode-college/seaglass-alpha-free";
   check("V11", gwRowsOk && compactionOk, `gwRows=${gwRows.length}, MODEL_ROUTING compaction=seaglass-alpha-free:${compactionOk}`);
 
-  // V12: Connections (14) and model-exposing providers (7) recorded separately
-  const sepOk = gwSec.includes("14 configured connections") && gwSec.includes("7 model-exposing providers") &&
-    snapshot?.host?.gateway?.connectionsConfigured === 14;
+  // V12: Connections (15) and model-exposing providers (7) recorded separately
+  const sepOk = gwSec.includes("15 configured connections") && gwSec.includes("7 model-exposing providers") &&
+    snapshot?.host?.gateway?.connectionsConfigured === 15;
   check("V12", sepOk, `connections=${snapshot?.host?.gateway?.connectionsConfigured}, providers=${(snapshot?.catalog?.providers ?? []).filter((p) => p.id.startsWith("omni-")).length}`);
 
   // V13: Gateway shortlist provenance + LEDGER.md < 15 KB
