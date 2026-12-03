@@ -2,6 +2,26 @@
 
 Newest first. One entry per run. Format: `snapshot(YYYY-MM-DD): +added -removed changed`.
 
+## 2026-12-03, snapshot(2026-12-03): sync 205 refs, 15 gateway connections
+
+- Refreshed live CLI catalog to 205 refs (109 Console [37 free], 95 gateway chat across 7 providers, 1 `lfm3`).
+- Recorded 15 configured OmniRoute connections (added `nvidia` Ronaldo; 14 active, 1 unavailable `felo-web`) and updated `cline` rolling expiry to `2026-12-03` in `LEDGER.md` and `verify-ledger.mjs` V12.
+- Recorded port `8080` open via `lfm3-lazy` in `AUTO:devices`.
+
+## 2026-12-02, snapshot(2026-12-02): retire beam-free, switch lfm3
+
+- Console free chat set fell from 10 to 9: `opencode/beam-free` deprecated upstream on 2026-12-02 and moved to Archive (Section 7).
+- Rerouted compaction and `>32k` output from `opencode-college/beam-free` to `opencode-college/seaglass-alpha-free` (fallback `opencode-college/iceman-free`) across `opencode.json`, `MODEL_ROUTING.md`, `LEDGER.md`, and `verify-ledger.mjs` V5/V11.
+- Switched local provider references in `sync-ledger.mjs` and `LEDGER.md` from `ornith` (`Local Ornith`) to `lfm3` (`Local LFM3`).
+
+## 2026-12-01, snapshot(2026-12-01): +0 -0 10 changed
+
+- Merged `snapshot/2026-11-30` into `main` and rescued `test.sh` checks from `audit/arch-btw-hardening`.
+- Added deterministic `scripts/sync-ledger.mjs`, `scripts/verify-ledger.mjs` (enforcing V1-V13), and updated `test.sh` + `UPDATE.md`.
+- Fixed `snapshot.json` provider sum math (`totalModels=207`), `hy4-flash-free` `openWeights: true`, empty `hostVariants` for models rejecting `reasoningEffort`, `big-pickle` archive consistency, and live `host.agents` inclusion.
+- Trimmed `LEDGER.md` from 44,727 B to 13,800 B with 4 `AUTO` blocks (`inventory`, `cards`, `devices`, `stats`).
+- Removed expired `hy4-flash-free` promotional priority (passed 2026-11-30), reconciled `cline` expiry (`2026-12-02` live / `2026-11-30` window), and standardized compaction on `opencode-college/beam-free` in `LEDGER.md` and `MODEL_ROUTING.md`.
+
 ## 2026-11-30, snapshot(2026-11-30): +1 -2 0 changed
 
 - Console free chat set fell from 11 to 10. `inkling-2-small-free` and `longcat-2.5-free` both returned `ModelDeprecated` and left the CLI and catalog on 2026-11-30.
